@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyInBelgium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #0f172a; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #e2e8f0;
+            height: 0.45rem;
+            border-radius: 0.5rem;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #0f172a;
+            border: 2px solid #f59e0b;
+            height: 1.15rem;
+            width: 1.15rem;
+            border-radius: 50%;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+        .card-hover {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.14);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+    <!-- Belgian Flag Top Accent Bar -->
+    <div class="h-1.5 w-full flex">
+        <div class="w-1/3 bg-[#0f172a]"></div>
+        <div class="w-1/3 bg-[#f59e0b]"></div>
+        <div class="w-1/3 bg-[#dc2626]"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand -->
+                <button type="button" onclick="switchTab('explorer')" class="flex items-center gap-2.5 text-left group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#0f172a] flex items-center justify-center text-[#f59e0b] shadow-sm group-hover:scale-105 transition">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-extrabold text-[#0f172a] text-base sm:text-lg tracking-tight block">StudyInBelgium</span>
+                        <span class="text-[11px] text-slate-500 font-medium">Data &amp; Business Engineering</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs (5 Tabs) -->
+                <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+                    <button type="button" onclick="switchTab('explorer')" id="nav-explorer" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 bg-white text-[#0f172a] shadow-sm">
+                        <i data-lucide="search" class="w-4 h-4 text-[#f59e0b]"></i>
+                        <span>Khám phá</span>
+                    </button>
+                    <button type="button" onclick="switchTab('advisor')" id="nav-advisor" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0f172a]">
+                        <i data-lucide="compass" class="w-4 h-4 text-[#f59e0b]"></i>
+                        <span>Gợi ý ngành</span>
+                    </button>
+                    <button type="button" onclick="switchTab('finance')" id="nav-finance" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0f172a]">
+                        <i data-lucide="wallet" class="w-4 h-4 text-[#dc2626]"></i>
+                        <span>Chi phí &amp; Ngôn ngữ</span>
+                    </button>
+                    <button type="button" onclick="switchTab('life')" id="nav-life" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0f172a]">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Cuộc sống &amp; Nghề nghiệp</span>
+                    </button>
+                    <button type="button" onclick="switchTab('guide')" id="nav-guide" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0f172a]">
+                        <i data-lucide="book-open" class="w-4 h-4 text-[#f59e0b]"></i>
+                        <span>Cẩm nang</span>
+                    </button>
+                </nav>
+
+                <!-- Compare Button -->
+                <button type="button" onclick="openCompareModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0f172a] text-sm font-bold border border-slate-200 transition flex items-center gap-2">
+                    <i data-lucide="columns" class="w-4 h-4"></i>
+                    <span>So sánh (<span id="compare-count">0</span>)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile/Tablet Navigation -->
+        <div class="lg:hidden border-t border-slate-200 bg-white px-1.5 py-1.5 grid grid-cols-5 gap-1">
+            <button type="button" onclick="switchTab('explorer')" id="mob-explorer" class="py-1.5 px-0.5 rounded-lg text-[10px] font-bold flex flex-col items-center gap-0.5 bg-slate-100 text-[#0f172a]">
+                <i data-lucide="search" class="w-4 h-4 text-[#f59e0b]"></i>
+                <span>Khám phá</span>
+            </button>
+            <button type="button" onclick="switchTab('advisor')" id="mob-advisor" class="py-1.5 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 text-slate-500">
+                <i data-lucide="compass" class="w-4 h-4 text-[#f59e0b]"></i>
+                <span>Gợi ý</span>
+            </button>
+            <button type="button" onclick="switchTab('finance')" id="mob-finance" class="py-1.5 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 text-slate-500">
+                <i data-lucide="wallet" class="w-4 h-4 text-[#dc2626]"></i>
+                <span>Chi phí</span>
+            </button>
+            <button type="button" onclick="switchTab('life')" id="mob-life" class="py-1.5 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 text-slate-500">
+                <i data-lucide="heart-handshake" class="w-4 h-4 text-emerald-600"></i>
+                <span>Cuộc sống</span>
+            </button>
+            <button type="button" onclick="switchTab('guide')" id="mob-guide" class="py-1.5 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 text-slate-500">
+                <i data-lucide="book-open" class="w-4 h-4 text-[#f59e0b]"></i>
+                <span>Cẩm nang</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28">
+        <!-- TAB 1: KHÁM PHÁ -->
+        <section id="tab-explorer" class="tab-panel fade-in space-y-6">
+            <div class="rounded-3xl bg-gradient-to-br from-[#0f172a] via-slate-800 to-[#0f172a] text-white p-6 sm:p-10 relative overflow-hidden shadow-lg">
+                <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#f59e0b]/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-[#dc2626]/15 blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-4xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#fbbf24] text-xs font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-[#f59e0b] animate-pulse"></span>
+                        100% Tiếng Anh • 3 Vùng Ngôn ngữ • Chi phí tách nhỏ 6 khoản
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+                        Khám phá Thạc sĩ <span class="text-[#f59e0b]">Data Science</span> &amp; <span class="text-[#f59e0b]">Business Engineering</span> tại Bỉ
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
+                        Tra cứu 10 chương trình Thạc sĩ giảng dạy bằng tiếng Anh, đối chiếu tối đa 3 ngành, tính toán ngân sách chi tiết và khám phá thị trường việc làm Data tại Bỉ.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="switchTab('finance')" class="px-5 py-2.5 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0f172a] font-bold text-sm transition flex items-center gap-2 shadow-sm">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                            Tính chi phí chi tiết (6 khoản)
+                        </button>
+                        <button type="button" onclick="switchTab('life')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition flex items-center gap-2">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-emerald-400"></i>
+                            Xem việc làm Data &amp; Lương
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-[#0f172a] flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-[#f59e0b]"></i>
+                            Bộ lọc Chương trình
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Lọc theo từ khóa, nhóm ngành, thời lượng, GMAT/GRE, vùng ngôn ngữ và học phí.</p>
+                    </div>
+                    <button type="button" onclick="resetFilters()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f172a] hover:bg-slate-100 transition flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        Đặt lại
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Từ khóa (trường, ngành, thành phố)</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="filter-search" oninput="applyFilters()" placeholder="VD: KU Leuven, UGent, Data..." class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0f172a]/15 focus:border-[#0f172a]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nhóm ngành</label>
+                        <select id="filter-category" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="all">Tất cả (10 chương trình)</option>
+                            <option value="be_data">Business Engineering &amp; Data</option>
+                            <option value="pure_data">Data Science &amp; Thống kê</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Thời lượng</label>
+                        <select id="filter-duration" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="all">Tất cả thời lượng</option>
+                            <option value="1">1 năm (60 ECTS)</option>
+                            <option value="2">2 năm (120 ECTS)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Yêu cầu GMAT / GRE</label>
+                        <select id="filter-gmat" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="all">Tất cả yêu cầu</option>
+                            <option value="not_required">Không bắt buộc / Tùy chọn</option>
+                            <option value="required">Bắt buộc GMAT / GRE</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Vùng / Ngôn ngữ địa phương</label>
+                        <select id="filter-region" onchange="applyFilters()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="all">Tất cả 3 vùng</option>
+                            <option value="flanders">Flanders – Tiếng Hà Lan</option>
+                            <option value="brussels">Brussels – Song ngữ</option>
+                            <option value="wallonia">Wallonia – Tiếng Pháp</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+                            <span>Học phí tối đa/năm (mức thấp nhất ≤)</span>
+                            <span id="filter-tuition-label" class="font-bold text-[#0f172a]">€13,000</span>
+                        </div>
+                        <input type="range" id="filter-tuition" min="4000" max="13000" step="250" value="13000" oninput="applyFilters()" class="w-full mt-2">
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <span>Tick chọn <strong>So sánh</strong> trên tối đa 3 chương trình để đối chiếu song song.</span>
+                    <span class="px-3 py-1 rounded-lg bg-slate-100 font-semibold">Hiển thị <strong id="result-count" class="text-[#0f172a]">10</strong> / 10 chương trình</span>
+                </div>
+            </div>
+
+            <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                <h3 class="font-bold text-[#0f172a] text-base mb-1">Không tìm thấy chương trình khớp bộ lọc</h3>
+                <p class="text-xs text-slate-500 mb-4">Thử tăng mức học phí tối đa hoặc xóa từ khóa tìm kiếm.</p>
+                <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-[#0f172a] text-white text-xs font-semibold">Đặt lại bộ lọc</button>
+            </div>
+        </section>
+
+        <!-- TAB 2: GỢI Ý NGÀNH -->
+        <section id="tab-advisor" class="tab-panel hidden fade-in">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-[#0f172a] text-white p-6 sm:p-8">
+                        <span class="inline-block px-3 py-1 rounded-full bg-[#f59e0b]/20 text-[#fbbf24] text-xs font-semibold mb-3">Trắc nghiệm Gợi ý Ngành</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Tìm Top 3 chương trình phù hợp nhất với bạn</h2>
+                        <p class="text-slate-300 text-sm">Chấm điểm tương thích dựa trên bằng Cử nhân, định hướng nghề nghiệp, ngân sách, GMAT/GRE và môi trường ngôn ngữ sống.</p>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-[#0f172a] mb-2.5">1. Nền tảng Cử nhân của bạn?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer"><input type="radio" name="q_bg" value="tech" class="peer sr-only"><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0f172a] peer-checked:bg-slate-50 transition h-full"><div class="font-bold text-sm">Toán / CNTT / Kỹ thuật</div><div class="text-xs text-slate-500 mt-0.5">Mạnh lập trình, thống kê, giải thuật.</div></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="q_bg" value="econ" class="peer sr-only" checked><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0f172a] peer-checked:bg-slate-50 transition h-full"><div class="font-bold text-sm">Kinh tế / Quản trị</div><div class="text-xs text-slate-500 mt-0.5">Muốn bổ sung dữ liệu, BI, công nghệ.</div></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="q_bg" value="other" class="peer sr-only"><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0f172a] peer-checked:bg-slate-50 transition h-full"><div class="font-bold text-sm">Ngành khác</div><div class="text-xs text-slate-500 mt-0.5">Cần lộ trình linh hoạt chuyển hướng.</div></div></label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-[#0f172a] mb-2.5">2. Mục tiêu nghề nghiệp?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer"><input type="radio" name="q_goal" value="ba" class="peer sr-only" checked><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0f172a] peer-checked:bg-slate-50 transition h-full"><div class="font-bold text-sm">Data Product / BA / Consulting</div><div class="text-xs text-slate-500 mt-0.5">Cầu nối kinh doanh &amp; kỹ thuật.</div></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="q_goal" value="ml" class="peer sr-only"><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0f172a] peer-checked:bg-slate-50 transition h-full"><div class="font-bold text-sm">ML / Data Engineer</div><div class="text-xs text-slate-500 mt-0.5">Đi sâu mô hình, Big Data &amp; AI.</div></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="q_goal" value="fast" class="peer sr-only"><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0f172a] peer-checked:bg-slate-50 transition h-full"><div class="font-bold text-sm">Học nhanh 1 năm</div><div class="text-xs text-slate-500 mt-0.5">Tối ưu thời gian &amp; chi phí.</div></div></label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-[#0f172a] mb-2">3. Ưu tiên ngân sách học phí?</label>
+                                <select id="q_budget" class="w-full px-3.5 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium">
+                                    <option value="any">Linh hoạt (dưới €12,500/năm)</option>
+                                    <option value="low">Tiết kiệm nhất (khởi điểm dưới €5,000/năm)</option>
+                                    <option value="mid">Tầm trung (khởi điểm dưới €7,000/năm)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-[#0f172a] mb-2">4. Kế hoạch thi GMAT / GRE?</label>
+                                <select id="q_gmat" class="w-full px-3.5 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium">
+                                    <option value="no" selected>Ưu tiên không bắt buộc GMAT/GRE</option>
+                                    <option value="yes">Sẵn sàng thi GMAT/GRE</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-[#0f172a] mb-2.5">5. Môi trường ngôn ngữ sống bạn ưu tiên?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer"><input type="radio" name="q_lang" value="flanders" class="peer sr-only" checked><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#f59e0b] peer-checked:bg-amber-50/50 transition h-full"><div class="font-bold text-sm">Flanders – Tiếng Anh cao</div><div class="text-xs text-slate-600 mt-0.5">EN 90–95%, dễ hòa nhập nhất.</div></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="q_lang" value="brussels" class="peer sr-only"><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-sky-500 peer-checked:bg-sky-50/50 transition h-full"><div class="font-bold text-sm">Brussels – Quốc tế</div><div class="text-xs text-slate-600 mt-0.5">Song ngữ, EN 85–88%, nhiều việc EU.</div></div></label>
+                                <label class="cursor-pointer"><input type="radio" name="q_lang" value="wallonia" class="peer sr-only"><div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#dc2626] peer-checked:bg-rose-50/50 transition h-full"><div class="font-bold text-sm">Wallonia – Chi phí thấp</div><div class="text-xs text-slate-600 mt-0.5">Sẵn sàng học thêm tiếng Pháp cơ bản.</div></div></label>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="runAdvisor()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0f172a] font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            Xem Top 3 gợi ý phù hợp
+                        </button>
+                    </div>
+                </div>
+
+                <div id="advisor-results" class="hidden space-y-4">
+                    <h3 class="font-display text-xl font-bold text-[#0f172a] flex items-center gap-2">
+                        <i data-lucide="trophy" class="w-5 h-5 text-[#f59e0b]"></i>
+                        Top 3 chương trình phù hợp nhất
+                    </h3>
+                    <div id="advisor-cards" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: CHI PHÍ & NGÔN NGỮ -->
+        <section id="tab-finance" class="tab-panel hidden fade-in space-y-8">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-[#dc2626] border border-rose-200 text-xs font-bold mb-2">
+                        <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                        Chi phí tách nhỏ 6 hạng mục &amp; Ngôn ngữ 3 vùng
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0f172a]">Chi phí sống &amp; Ngôn ngữ tại Bỉ</h2>
+                    <p class="text-sm text-slate-600 mt-1">Điều chỉnh riêng lẻ từng khoản chi phí hàng tháng, xem chi phí phát sinh ban đầu và so sánh 6 thành phố.</p>
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl self-start md:self-center shrink-0 border border-slate-200">
+                    <span class="text-xs font-semibold text-slate-500 pl-2">Tiền tệ:</span>
+                    <button type="button" id="curr-eur" onclick="setCurrency('EUR')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-[#0f172a] shadow-sm transition">EUR (€)</button>
+                    <button type="button" id="curr-vnd" onclick="setCurrency('VND')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f172a] transition">VND (₫)</button>
+                </div>
+            </div>
+
+            <!-- Financial Proof -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="lg:col-span-2 bg-[#0f172a] text-white rounded-2xl p-6 shadow-sm">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#f59e0b] mb-2 flex items-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        Chứng minh tài chính (Financial Proof)
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-2">Tài khoản phong tỏa (Blocked Account)</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                        Phương án phổ biến nhất khi xin Visa D du học Bỉ: chuyển khoản sinh hoạt phí tối thiểu <strong>~€1,000–€1,100/tháng × 12 tháng = €12,000–€13,200/năm</strong> vào tài khoản trường quản lý.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white/10 rounded-xl p-3.5 border border-white/10"><strong class="text-[#f59e0b] block mb-1">Bước 1</strong>Chuyển tiền vào tài khoản phong tỏa của trường sau khi nhận thư mời học.</div>
+                        <div class="bg-white/10 rounded-xl p-3.5 border border-white/10"><strong class="text-[#f59e0b] block mb-1">Bước 2</strong>Trường cấp Solvency Certificate để nộp hồ sơ xin Visa D.</div>
+                        <div class="bg-white/10 rounded-xl p-3.5 border border-white/10"><strong class="text-[#f59e0b] block mb-1">Bước 3</strong>Nhận lại tiền đều đặn hàng tháng sau khi mở tài khoản ngân hàng tại Bỉ.</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-3 text-xs">
+                    <h4 class="font-bold text-sm text-[#0f172a] flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4 text-[#f59e0b]"></i>
+                        Phương án thay thế
+                    </h4>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <strong class="text-[#0f172a] block mb-0.5">Annex 32 (Người bảo lãnh)</strong>
+                        <span class="text-slate-600">Người thân chứng minh thu nhập ổn định và ký cam kết bảo lãnh tài chính.</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                        <strong class="text-[#0f172a] block mb-0.5">Học bổng (Master Mind / ARES)</strong>
+                        <span class="text-slate-700">Thư chứng nhận học bổng giúp giảm hoặc miễn khoản chứng minh tương ứng.</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500">Tỷ giá tham khảo: <strong>1 EUR ≈ 27.500 VND</strong></div>
+                </div>
+            </div>
+
+            <!-- Interactive Budget Calculator (6 Sliders) -->
+            <div id="budget-calc" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Chi tiết theo tháng</span>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-[#0f172a] flex items-center gap-2">
+                            <i data-lucide="calculator" class="w-5 h-5 text-[#f59e0b]"></i>
+                            Công cụ Tính toán Ngân sách (Tách nhỏ 6 khoản chi)
+                        </h3>
+                    </div>
+                    <span id="calc-city-badge" class="self-start sm:self-center text-xs font-bold px-3 py-1 rounded-full bg-[#0f172a] text-[#f59e0b]">Đang nạp: Leuven</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-slate-100">
+                            <div>
+                                <label class="block text-xs font-bold text-[#0f172a] mb-1.5">Chọn nhanh mức giá theo thành phố</label>
+                                <select id="calc-city" onchange="loadCityPreset()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#0f172a] mb-1.5">Học phí dự kiến / năm (€)</label>
+                                <input type="number" id="calc-tuition" value="7900" min="3000" max="15000" step="100" oninput="calculateBudget()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-[#0f172a]"></span>Thuê nhà</span>
+                                    <strong id="lbl-rent" class="text-[#0f172a]">€520</strong>
+                                </div>
+                                <input type="range" id="sl-rent" min="380" max="850" step="10" value="520" oninput="calculateBudget()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>Điện/nước/sưởi &amp; internet</span>
+                                    <strong id="lbl-util" class="text-[#0f172a]">€95</strong>
+                                </div>
+                                <input type="range" id="sl-util" min="60" max="150" step="5" value="95" oninput="calculateBudget()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-[#f59e0b]"></span>Ăn uống</span>
+                                    <strong id="lbl-food" class="text-[#0f172a]">€260</strong>
+                                </div>
+                                <input type="range" id="sl-food" min="200" max="400" step="10" value="260" oninput="calculateBudget()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span>Đi lại</span>
+                                    <strong id="lbl-trans" class="text-[#0f172a]">€35</strong>
+                                </div>
+                                <input type="range" id="sl-trans" min="15" max="90" step="5" value="35" oninput="calculateBudget()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Bảo hiểm &amp; điện thoại</span>
+                                    <strong id="lbl-health" class="text-[#0f172a]">€35</strong>
+                                </div>
+                                <input type="range" id="sl-health" min="20" max="60" step="5" value="35" oninput="calculateBudget()" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-[#dc2626]"></span>Sách vở &amp; cá nhân</span>
+                                    <strong id="lbl-pers" class="text-[#0f172a]">€90</strong>
+                                </div>
+                                <input type="range" id="sl-pers" min="50" max="200" step="10" value="90" oninput="calculateBudget()" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between pb-3 border-b border-slate-200">
+                                <span class="text-xs font-bold text-slate-600 uppercase">Tổng sinh hoạt / tháng</span>
+                                <span id="res-monthly" class="font-display text-2xl font-extrabold text-[#0f172a]">€1,035</span>
+                            </div>
+
+                            <div class="my-4">
+                                <div class="h-6 w-full rounded-xl overflow-hidden flex bg-slate-200 shadow-inner">
+                                    <div id="seg-rent" class="bg-[#0f172a] h-full transition-all duration-300"></div>
+                                    <div id="seg-util" class="bg-indigo-500 h-full transition-all duration-300"></div>
+                                    <div id="seg-food" class="bg-[#f59e0b] h-full transition-all duration-300"></div>
+                                    <div id="seg-trans" class="bg-sky-500 h-full transition-all duration-300"></div>
+                                    <div id="seg-health" class="bg-emerald-500 h-full transition-all duration-300"></div>
+                                    <div id="seg-pers" class="bg-[#dc2626] h-full transition-all duration-300"></div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 mt-3 text-[11px] font-medium text-slate-700">
+                                    <div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0f172a]"></span>Thuê nhà</span><strong id="pct-rent">0%</strong></div>
+                                    <div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>Điện/nước/net</span><strong id="pct-util">0%</strong></div>
+                                    <div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#f59e0b]"></span>Ăn uống</span><strong id="pct-food">0%</strong></div>
+                                    <div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span>Đi lại</span><strong id="pct-trans">0%</strong></div>
+                                    <div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>BH &amp; ĐT</span><strong id="pct-health">0%</strong></div>
+                                    <div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#dc2626]"></span>Cá nhân</span><strong id="pct-pers">0%</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-3 border-t border-slate-200 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-600">Sinh hoạt phí (12 tháng):</span><strong id="res-living-year" class="text-[#0f172a]">€12,420</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-600">Học phí dự kiến (1 năm):</span><strong id="res-tuition-year" class="text-[#0f172a]">€7,900</strong></div>
+                            <div class="flex justify-between items-baseline pt-2 border-t border-slate-200">
+                                <span class="font-bold text-sm text-[#0f172a]">Tổng cộng / năm:</span>
+                                <span id="res-total-year" class="font-display text-xl font-extrabold text-emerald-700">€20,320</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- One-time Setup Costs -->
+            <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Khoản chi 1 lần</span>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-[#0f172a] flex items-center gap-2">
+                            <i data-lucide="package-plus" class="w-5 h-5 text-amber-600"></i>
+                            Chi phí phát sinh ban đầu (One-time setup costs) khi mới sang Bỉ
+                        </h3>
+                    </div>
+                    <span class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-200/80 text-amber-950 self-start sm:self-center">Ước tính: ~€1,300 – €2,200</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="bg-white rounded-xl p-4 border border-amber-200/80">
+                        <strong class="text-[#0f172a] block text-sm mb-1">Tiền cọc nhà</strong>
+                        <span class="font-extrabold text-amber-700 block mb-1">2 tháng tiền thuê</span>
+                        <p class="text-slate-600">Thường từ €800 – €1,300 tùy loại phòng Kot/Studio; hoàn lại khi trả phòng.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-amber-200/80">
+                        <strong class="text-[#0f172a] block text-sm mb-1">Đăng ký cư trú (Commune)</strong>
+                        <span class="font-extrabold text-amber-700 block mb-1">~€25 – €50</span>
+                        <p class="text-slate-600">Phí làm thẻ cư trú điện tử tại văn phòng xã/thành phố nơi ở.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-amber-200/80">
+                        <strong class="text-[#0f172a] block text-sm mb-1">Xe đạp &amp; đồ dùng phòng</strong>
+                        <span class="font-extrabold text-amber-700 block mb-1">~€250 – €450</span>
+                        <p class="text-slate-600">Mua xe đạp cũ hoặc thuê theo tháng, chăn ga gối đệm và đồ bếp cơ bản.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-amber-200/80">
+                        <strong class="text-[#0f172a] block text-sm mb-1">Visa &amp; giấy tờ</strong>
+                        <span class="font-extrabold text-amber-700 block mb-1">~€220 – €400</span>
+                        <p class="text-slate-600">Lệ phí xét duyệt hồ sơ, khám sức khỏe, dịch thuật công chứng và hợp pháp hóa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Region Language Overview -->
+            <div>
+                <h3 class="font-display text-xl font-bold text-[#0f172a] mb-4 flex items-center gap-2">
+                    <i data-lucide="globe-2" class="w-5 h-5 text-[#dc2626]"></i>
+                    Tổng quan Ngôn ngữ theo 3 Vùng tại Bỉ
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-amber-200/80 text-amber-900">Miền Bắc</span>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">EN 90–95%</span>
+                        </div>
+                        <h4 class="font-display text-lg font-extrabold text-[#0f172a]">Flanders</h4>
+                        <p class="text-xs font-bold text-amber-900 mb-2">Tiếng Hà Lan (Dutch)</p>
+                        <p class="text-xs text-slate-700 leading-relaxed">Dễ sống hoàn toàn bằng tiếng Anh nhất tại Bỉ trong cả học tập lẫn giao tiếp đời thường (Leuven, Ghent, Antwerp, Hasselt).</p>
+                    </div>
+                    <div class="bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-sky-200/80 text-sky-900">Thủ đô</span>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">EN 85–88%</span>
+                        </div>
+                        <h4 class="font-display text-lg font-extrabold text-[#0f172a]">Brussels-Capital</h4>
+                        <p class="text-xs font-bold text-sky-900 mb-2">Song ngữ Pháp – Hà Lan</p>
+                        <p class="text-xs text-slate-700 leading-relaxed">Môi trường quốc tế đa văn hóa, nhiều cơ hội thực tập và làm việc tại tập đoàn đa quốc gia &amp; EU (VUB, ULB).</p>
+                    </div>
+                    <div class="bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-rose-200/80 text-rose-900">Miền Nam</span>
+                            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">EN 60–65%</span>
+                        </div>
+                        <h4 class="font-display text-lg font-extrabold text-[#0f172a]">Wallonia</h4>
+                        <p class="text-xs font-bold text-rose-900 mb-2">Tiếng Pháp (French)</p>
+                        <p class="text-xs text-slate-700 leading-relaxed">Học phí &amp; sinh hoạt rẻ hơn, nhưng nên biết tiếng Pháp cơ bản khi làm thêm hoặc hành chính (Louvain-la-Neuve, Namur).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 City Comparison Cards -->
+            <div>
+                <h3 class="font-display text-xl font-bold text-[#0f172a] mb-1 flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-[#f59e0b]"></i>
+                    6 Thành phố Du học (Tách nhỏ chi phí &amp; Ngôn ngữ)
+                </h3>
+                <p class="text-xs text-slate-500 mb-4">Bấm vào từng thẻ thành phố để nạp tự động 6 hạng mục chi phí vào máy tính phía trên.</p>
+                <div id="city-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: CUỘC SỐNG & NGHỀ NGHIỆP -->
+        <section id="tab-life" class="tab-panel hidden fade-in space-y-8">
+            <div class="rounded-3xl bg-gradient-to-br from-[#0f172a] via-slate-800 to-emerald-950 text-white p-6 sm:p-10 shadow-lg">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-300 text-xs font-bold mb-3">
+                    <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                    Góc nhìn thực tế tại Bỉ
+                </span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold mb-3">Cuộc sống, Đi lại &amp; <span class="text-[#f59e0b]">Thị trường việc làm Data</span></h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">Trải nghiệm sống cân bằng, kết nối đường sắt tốc hành tới các thủ đô lớn châu Âu và cơ hội nghề nghiệp chi tiết cho sinh viên Data Science &amp; Business Engineering.</p>
+            </div>
+
+            <div>
+                <h3 class="font-display text-xl font-bold text-[#0f172a] mb-4 flex items-center gap-2"><i data-lucide="smile" class="w-5 h-5 text-emerald-600"></i>1. Con người &amp; Văn hóa sống</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1.5">Tính cách &amp; Giao tiếp</h4><p class="text-xs text-slate-600 leading-relaxed">Lịch sự, kín đáo, tôn trọng không gian riêng tư; khi đã thân quen thì rất chân thành và thẳng thắn.</p></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1.5">Work-life balance</h4><p class="text-xs text-slate-600 leading-relaxed">Rất cân bằng: tan làm đúng giờ, hạn chế làm thêm cuối tuần, ưu tiên gia đình và thể thao.</p></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1.5">Ẩm thực đặc trưng</h4><p class="text-xs text-slate-600 leading-relaxed">Bia thủ công (UNESCO), sô-cô-la cao cấp, cà phê phố cổ, khoai tây chiên (fries) và bánh quế (waffles).</p></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1.5">Thời tiết</h4><p class="text-xs text-slate-600 leading-relaxed">Mùa đông ẩm và nhiều mưa. Nên chuẩn bị áo khoác chống nước, ô bền gió và bổ sung Vitamin D.</p></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-display text-xl font-bold text-[#0f172a] flex items-center gap-2"><i data-lucide="train-front" class="w-5 h-5 text-[#f59e0b]"></i>2. Đi lại &amp; Kết nối châu Âu</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm text-xs sm:text-sm text-slate-600">
+                        <h4 class="font-bold text-[#0f172a] text-base mb-1.5">Tàu nội địa SNCB (dưới 26 tuổi)</h4>
+                        Dùng <strong>Youth Ticket / Youth Multi</strong> để đi khắp nước Bỉ giá rẻ, hoặc vé cuối tuần (<strong>Weekend Ticket</strong>) giảm 50% khứ hồi.
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm text-xs sm:text-sm text-slate-600">
+                        <h4 class="font-bold text-[#0f172a] text-base mb-1.5">Xe đạp tại Flanders &amp; Bus/Tram</h4>
+                        Văn hóa đi xe đạp rất phát triển tại Leuven, Ghent, Antwerp. Xe bus/metro theo vùng: <strong>De Lijn</strong> (Flanders), <strong>STIB/MIVB</strong> (Brussels), <strong>TEC</strong> (Wallonia).
+                    </div>
+                </div>
+                <div class="bg-[#0f172a] text-white rounded-2xl p-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="bg-white/10 rounded-xl p-3"><div class="text-lg font-extrabold text-[#f59e0b]">~1h22p</div><div class="font-bold text-sm">Paris</div><div class="text-[11px] text-slate-300">từ Brussels</div></div>
+                    <div class="bg-white/10 rounded-xl p-3"><div class="text-lg font-extrabold text-[#f59e0b]">~1h50p</div><div class="font-bold text-sm">Amsterdam</div><div class="text-[11px] text-slate-300">từ Brussels</div></div>
+                    <div class="bg-white/10 rounded-xl p-3"><div class="text-lg font-extrabold text-[#f59e0b]">~2h00p</div><div class="font-bold text-sm">London</div><div class="text-[11px] text-slate-300">Eurostar</div></div>
+                    <div class="bg-white/10 rounded-xl p-3"><div class="text-lg font-extrabold text-[#f59e0b]">~1h50p</div><div class="font-bold text-sm">Cologne</div><div class="text-[11px] text-slate-300">ICE</div></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Làm thêm sinh viên ngoài EEA</div>
+                    <div class="font-display text-2xl font-extrabold text-[#0f172a] my-1">Tối đa 20 giờ / tuần</div>
+                    <p class="text-xs text-slate-600">Áp dụng trong học kỳ chính thức; được phép làm toàn thời gian trong các kỳ nghỉ chính thức.</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Visa ở lại tìm việc sau tốt nghiệp</div>
+                    <div class="font-display text-2xl font-extrabold text-emerald-700 my-1">Orientation Year: 12 tháng</div>
+                    <p class="text-xs text-slate-600">Tìm việc làm toàn thời gian và chuyển đổi sang <strong>Single Permit</strong> khi đạt chuẩn lương lao động tay nghề cao.</p>
+                </div>
+            </div>
+
+            <div class="space-y-5">
+                <h3 class="font-display text-xl font-bold text-[#0f172a] flex items-center gap-2"><i data-lucide="database" class="w-5 h-5 text-indigo-600"></i>3. Thị trường việc làm Data chi tiết</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1">Data / BI Analyst</h4><p class="text-xs text-slate-600 mb-2">Phổ biến nhất cho dân Business Engineering mới ra trường. Làm báo cáo, dashboard và insight kinh doanh.</p><span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100">SQL • Power BI • Tableau • Python</span></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1">Analytics Consultant</h4><p class="text-xs text-slate-600 mb-2">Tuyển mạnh tại Big 4 (Deloitte, PwC, EY, KPMG), Accenture, Capgemini, Delaware, Data Minded.</p><span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-800">Dự án đa ngành</span></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1">Data Engineer</h4><p class="text-xs text-slate-600 mb-2">Nhu cầu cao, ít cạnh tranh hơn Data Scientist. Xây dựng pipeline và hạ tầng dữ liệu cloud.</p><span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100">Azure/AWS/GCP • Spark • dbt</span></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><h4 class="font-bold text-[#0f172a] mb-1">Data Scientist / ML Engineer</h4><p class="text-xs text-slate-600 mb-2">Đòi hỏi nền tảng toán/thống kê vững (KU Leuven, UGent, UCLouvain) và dự án ML thực tế.</p><span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100">ML • Thống kê • PyTorch</span></div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm md:col-span-2"><h4 class="font-bold text-[#0f172a] mb-1">Analytics Translator / Data Product Manager</h4><p class="text-xs text-slate-600 mb-2">Thế mạnh lớn nhất của Business Engineering: cầu nối chiến lược giữa đội kỹ thuật và ban giám đốc.</p><span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">Strategy • Product Roadmap • Governance</span></div>
+                </div>
+
+                <div class="bg-[#0f172a] text-white rounded-2xl p-6 shadow-sm space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <h4 class="font-display text-lg font-bold">Khung lương Gross vs Net &amp; Phúc lợi tại Bỉ</h4>
+                        <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Thuế thu nhập: <strong>35% – 45%</strong></span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white/10 rounded-xl p-4"><div class="text-xs text-slate-300">Junior (0–2 năm)</div><div class="text-2xl font-extrabold text-[#f59e0b]">€2.600 – €3.300 gross/tháng</div><div class="text-xs text-emerald-300">≈ €2.000 – €2.350 net/tháng</div></div>
+                        <div class="bg-white/10 rounded-xl p-4"><div class="text-xs text-slate-300">Mid-level (2–5 năm)</div><div class="text-2xl font-extrabold">€3.500 – €4.800 gross/tháng</div><div class="text-xs text-slate-300">Tăng nhanh ở vị trí Consultant / Data Engineer</div></div>
+                    </div>
+                    <div class="text-xs text-slate-200 flex flex-wrap gap-2">
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg">Meal vouchers (€8/ngày)</span>
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg">Mobility budget / Xe công ty</span>
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg">Thưởng tháng 13</span>
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg">Bảo hiểm y tế bổ sung</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-5"><strong class="text-sky-900 uppercase block mb-1">Brussels</strong>Ngân hàng (BNP Paribas Fortis, KBC, ING, Euroclear), Big 4, Accenture và cơ quan EU.</div>
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5"><strong class="text-amber-900 uppercase block mb-1">Flanders</strong>Cảng Antwerp-Bruges, Janssen/J&amp;J, GSK, Collibra, Showpad, Data Minded.</div>
+                    <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-5"><strong class="text-rose-900 uppercase block mb-1">Wallonia</strong>Hàng không, công nghệ y sinh và doanh nghiệp công nghệ vừa &amp; nhỏ tại Louvain-la-Neuve, Liège.</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm">
+                        <strong class="text-emerald-700 uppercase block mb-1">Tiếng Anh vs Tiếng Hà Lan / Pháp</strong>
+                        <p class="text-slate-700 leading-relaxed">Các vị trí kỹ thuật/startup tại Brussels, Leuven, Antwerp có thể chỉ cần tiếng Anh; biết thêm tiếng Hà Lan hoặc Pháp mở rộng đáng kể cơ hội ở các vị trí tư vấn/kinh doanh nội địa.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm">
+                        <strong class="text-indigo-700 uppercase block mb-1">Lộ trình Visa sau tốt nghiệp</strong>
+                        <p class="text-slate-700 leading-relaxed">Orientation Year (12 tháng tìm việc) &rarr; Ký hợp đồng đạt ngưỡng lương &rarr; Single Permit (visa lao động tay nghề cao dài hạn).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: CẨM NANG -->
+        <section id="tab-guide" class="tab-panel hidden fade-in">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0f172a] mb-2">Cẩm nang Ứng tuyển &amp; Học bổng tại Bỉ</h2>
+                <p class="text-sm text-slate-600 mb-6">Tổng hợp thông tin quan trọng cho sinh viên ngoài khối EEA chuẩn bị hồ sơ kỳ nhập học.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-[#0f172a] mb-1.5">1. Chương trình dự bị (Preparatory Programme)</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Nếu bằng Cử nhân chưa đủ tín chỉ Toán cao cấp, Thống kê, Kinh tế lượng, trường có thể yêu cầu học bổ sung 15–30 ECTS trước hoặc song song.</p></div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200"><h3 class="font-bold text-[#0f172a] mb-1.5">2. GMAT/GRE &amp; IELTS (6.5 – 7.0)</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Phổ biến yêu cầu IELTS Academic 6.5–7.0. Riêng <strong>KU Leuven</strong> bắt buộc điểm <strong>GMAT / GRE</strong> với sinh viên tốt nghiệp ngoài Bỉ.</p></div>
+                    <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200"><h3 class="font-bold text-[#0f172a] mb-1.5">3. Học bổng Master Mind &amp; ARES</h3><p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>Master Mind</strong> (Flanders): €10.000/năm + miễn giảm học phí. <strong>ARES</strong> (Wallonia - Brussels): học bổng toàn phần cho ứng viên có kinh nghiệm.</p></div>
+                    <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200"><h3 class="font-bold text-[#0f172a] mb-1.5">4. Visa Orientation Year (12 tháng)</h3><p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Sau khi tốt nghiệp Thạc sĩ tại Bỉ, sinh viên được ở lại <strong>12 tháng</strong> để tìm việc làm toàn thời gian hoặc khởi nghiệp.</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Compare Bar -->
+    <div id="floating-compare-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl bg-[#0f172a] text-white rounded-2xl shadow-2xl border border-slate-700 p-3 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto">
+            <span class="text-xs font-bold text-[#f59e0b] shrink-0">So sánh (<span id="bar-count">0</span>/3):</span>
+            <div id="bar-pills" class="flex items-center gap-1.5"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="clearCompare()" class="px-2.5 py-1.5 text-xs text-slate-300 hover:text-white">Xóa</button>
+            <button type="button" onclick="openCompareModal()" class="px-4 py-1.5 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0f172a] font-bold text-xs transition">Mở bảng so sánh</button>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 relative">
+            <button type="button" onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <div id="detail-modal-body" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-[#0f172a] text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <h3 class="font-display font-bold text-base sm:text-lg flex items-center gap-2"><i data-lucide="columns" class="w-5 h-5 text-[#f59e0b]"></i>Bảng So sánh Chương trình</h3>
+                <button type="button" onclick="closeCompareModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="compare-modal-body" class="p-4 sm:p-6 overflow-auto flex-1"></div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+    <script>
+        const programsData = [
+            { id: 1, university: "Ghent University (UGent)", shortUni: "UGent", program: "MSc in Business Engineering (Data Analytics)", category: "be_data", categoryLabel: "Business Engineering & Data", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Ghent", regionKey: "flanders", regionName: "Flanders", langBadge: "Flanders • Tiếng Hà Lan", enPct: 90, tuitionText: "€7,500–€12,500", tuitionMin: 7500, gmatStatus: "optional", gmatText: "Tùy chọn / Khuyến khích", ielts: "IELTS 6.5 – 7.0", courses: ["Predictive Analytics", "Big Data Technology", "Operations Research", "ML for Business"], tips: "Nộp trước tháng 3 để kịp xét học bổng Master Mind." },
+            { id: 2, university: "KU Leuven", shortUni: "KU Leuven", program: "Master of Business Engineering", category: "be_data", categoryLabel: "Business Engineering & Data", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Leuven", regionKey: "flanders", regionName: "Flanders", langBadge: "Flanders • Tiếng Hà Lan", enPct: 95, tuitionText: "€6,600–€9,200", tuitionMin: 6600, gmatStatus: "required", gmatText: "Bắt buộc GMAT/GRE", ielts: "IELTS 7.0", courses: ["Statistical Inference", "Operations Research", "Business Analytics", "Econometrics"], tips: "Bắt buộc GMAT/GRE cho sinh viên ngoài Bỉ." },
+            { id: 3, university: "KU Leuven", shortUni: "KU Leuven", program: "Master of Business and Information Systems Engineering", category: "be_data", categoryLabel: "Business Engineering & Data", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Leuven", regionKey: "flanders", regionName: "Flanders", langBadge: "Flanders • Tiếng Hà Lan", enPct: 95, tuitionText: "€6,600–€9,200", tuitionMin: 6600, gmatStatus: "required", gmatText: "Bắt buộc GMAT/GRE", ielts: "IELTS 7.0", courses: ["Enterprise Architecture", "Process Mining", "Database Systems", "IT Governance"], tips: "Bắt buộc GMAT/GRE cho sinh viên ngoài Bỉ." },
+            { id: 4, university: "University of Antwerp (UAntwerp)", shortUni: "UAntwerp", program: "Master in Digital Business Engineering", category: "be_data", categoryLabel: "Business Engineering & Data", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Antwerp", regionKey: "flanders", regionName: "Flanders", langBadge: "Flanders • Tiếng Hà Lan", enPct: 90, tuitionText: "€5,800–€7,500", tuitionMin: 5800, gmatStatus: "not_required", gmatText: "Không bắt buộc", ielts: "IELTS 6.5", courses: ["Data Engineering", "AI for Business", "Digital Transformation", "Data Mining"], tips: "Đạt kiểm định Triple Crown với học phí rất cạnh tranh." },
+            { id: 5, university: "Vrije Universiteit Brussel (VUB)", shortUni: "VUB", program: "MSc in Business Engineering: Business and Technology", category: "be_data", categoryLabel: "Business Engineering & Data", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Brussels", regionKey: "brussels", regionName: "Brussels-Capital", langBadge: "Brussels • Song ngữ Pháp - Hà Lan", enPct: 88, tuitionText: "€4,500–€8,000", tuitionMin: 4500, gmatStatus: "not_required", gmatText: "Không bắt buộc", ielts: "IELTS 6.5", courses: ["Business Analytics", "Technology Management", "Information Systems", "Supply Chain"], tips: "Nhiều cơ hội thực tập ngay tại các tập đoàn ở Brussels." },
+            { id: 6, university: "University of Namur (UNamur)", shortUni: "UNamur", program: "Master in Business Engineering (Focus in Data Science)", category: "be_data", categoryLabel: "Business Engineering & Data", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Namur", regionKey: "wallonia", regionName: "Wallonia", langBadge: "Wallonia • Tiếng Pháp", enPct: 60, tuitionText: "€4,175–€6,000", tuitionMin: 4175, gmatStatus: "not_required", gmatText: "Không bắt buộc", ielts: "IELTS 6.5", courses: ["Data Science & ML", "Business Intelligence", "IS Engineering", "Internship"], tips: "Chi phí học và sống rất tiết kiệm." },
+            { id: 7, university: "KU Leuven", shortUni: "KU Leuven", program: "Master of Information Management", category: "pure_data", categoryLabel: "Data Science & Thống kê", durationYears: 1, ects: "1 năm (60 ECTS)", city: "Leuven", regionKey: "flanders", regionName: "Flanders", langBadge: "Flanders • Tiếng Hà Lan", enPct: 95, tuitionText: "€6,600–€9,200", tuitionMin: 6600, gmatStatus: "required", gmatText: "Bắt buộc GMAT/GRE", ielts: "IELTS 7.0", courses: ["Data Analytics & BI", "Database Management", "Digital Business", "Data Science Electives"], tips: "Chương trình 1 năm tinh gọn, yêu cầu GMAT/GRE." },
+            { id: 8, university: "KU Leuven / Hasselt University", shortUni: "KU Leuven / Hasselt", program: "Master of Statistics and Data Science", category: "pure_data", categoryLabel: "Data Science & Thống kê", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Leuven / Hasselt", regionKey: "flanders", regionName: "Flanders", langBadge: "Flanders • Tiếng Hà Lan", enPct: 90, tuitionText: "€5,800–€8,500", tuitionMin: 5800, gmatStatus: "not_required", gmatText: "Không bắt buộc", ielts: "IELTS 6.5 – 7.0", courses: ["Statistical Modeling", "Machine Learning", "Multivariate Analysis", "Bayesian Statistics"], tips: "Hasselt có cả tùy chọn học online từ xa." },
+            { id: 9, university: "UCLouvain", shortUni: "UCLouvain", program: "Master in Data Science Engineering", category: "pure_data", categoryLabel: "Data Science & Thống kê", durationYears: 2, ects: "2 năm (120 ECTS)", city: "Louvain-la-Neuve", regionKey: "wallonia", regionName: "Wallonia", langBadge: "Wallonia • Tiếng Pháp", enPct: 65, tuitionText: "€4,175–€6,500", tuitionMin: 4175, gmatStatus: "not_required", gmatText: "Không bắt buộc", ielts: "IELTS 6.5", courses: ["Machine Learning", "Big Data Mining", "Algorithms", "Optimization"], tips: "Cần nền tảng lập trình và toán kỹ thuật tốt." },
+            { id: 10, university: "Université Libre de Bruxelles (ULB)", shortUni: "ULB", program: "Specialized Master in Data Science, Big Data", category: "pure_data", categoryLabel: "Data Science & Thống kê", durationYears: 1, ects: "1 năm (Advanced Master)", city: "Brussels", regionKey: "brussels", regionName: "Brussels-Capital", langBadge: "Brussels • Song ngữ Pháp - Hà Lan", enPct: 85, tuitionText: "€4,175–€6,800", tuitionMin: 4175, gmatStatus: "not_required", gmatText: "Không bắt buộc", ielts: "IELTS 6.5", courses: ["Large-Scale Data", "Deep Learning", "Distributed Systems", "Industrial Big Data"], tips: "Yêu cầu bằng Thạc sĩ hoặc đại học 4–5 năm tương đương." }
+        ];
+
+        const citiesData = [
+            { id: 'leuven', name: 'Leuven', unis: 'KU Leuven', region: 'Flanders', langBadge: 'Tiếng Hà Lan (Dutch)', badgeClass: 'bg-amber-100 text-amber-900 border-amber-200', enPct: 95, rent: 520, util: 95, food: 260, trans: 35, health: 35, pers: 90, note: 'Thành phố sinh viên sôi động, tiếng Anh ~95%, di chuyển chủ yếu bằng xe đạp.' },
+            { id: 'ghent', name: 'Ghent', unis: 'UGent', region: 'Flanders', langBadge: 'Tiếng Hà Lan (Dutch)', badgeClass: 'bg-amber-100 text-amber-900 border-amber-200', enPct: 90, rent: 490, util: 90, food: 250, trans: 30, health: 35, pers: 85, note: 'KTX và nhà ăn sinh viên trợ giá tốt; giao tiếp tiếng Anh cực kỳ thuận lợi.' },
+            { id: 'antwerp', name: 'Antwerp', unis: 'UAntwerp', region: 'Flanders', langBadge: 'Tiếng Hà Lan (Dutch)', badgeClass: 'bg-amber-100 text-amber-900 border-amber-200', enPct: 90, rent: 540, util: 100, food: 270, trans: 40, health: 35, pers: 100, note: 'Thành phố cảng và thương mại lớn, nhiều việc làm thêm, tiếng Anh phổ biến cao.' },
+            { id: 'brussels', name: 'Brussels', unis: 'VUB, ULB', region: 'Brussels-Capital', langBadge: 'Song ngữ Pháp – Hà Lan', badgeClass: 'bg-sky-100 text-sky-900 border-sky-200', enPct: 88, rent: 640, util: 115, food: 290, trans: 55, health: 40, pers: 120, note: 'Chi phí thuê nhà cao nhất nhưng nhiều cơ hội thực tập quốc tế & EU bằng tiếng Anh.' },
+            { id: 'lln', name: 'Louvain-la-Neuve', unis: 'UCLouvain', region: 'Wallonia', langBadge: 'Tiếng Pháp (French)', badgeClass: 'bg-rose-100 text-rose-900 border-rose-200', enPct: 65, rent: 440, util: 80, food: 240, trans: 25, health: 30, pers: 80, note: 'Thị trấn đại học không xe hơi, đi bộ gần. Nên biết tiếng Pháp giao tiếp cơ bản.' },
+            { id: 'namur_hasselt', name: 'Namur & Hasselt', unis: 'UNamur, UHasselt', region: 'Wallonia / Flanders', langBadge: 'Pháp / Hà Lan', badgeClass: 'bg-slate-200 text-slate-900 border-slate-300', enPct: 60, rent: 410, util: 75, food: 230, trans: 25, health: 30, pers: 75, note: 'Chi phí thấp nhất. Ở Hasselt tiếng Anh rất cao (~90%), Namur nên biết thêm tiếng Pháp.' }
+        ];
+
+        const EUR_TO_VND = 27500;
+        let currencyMode = 'EUR';
+        let selectedCompare = [];
+        let filteredPrograms = [...programsData];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (window.lucide) lucide.createIcons();
+                renderPrograms(programsData);
+                initFinanceTab();
+            } catch (err) {
+                showToast('Lỗi khởi tạo giao diện: ' + err.message, 'warn');
+            }
+        });
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            ['explorer', 'advisor', 'finance', 'life', 'guide'].forEach(t => {
+                const desk = document.getElementById(`nav-${t}`);
+                const mob = document.getElementById(`mob-${t}`);
+                if (t === tab) {
+                    desk.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 bg-white text-[#0f172a] shadow-sm";
+                    mob.className = "py-1.5 px-0.5 rounded-lg text-[10px] font-bold flex flex-col items-center gap-0.5 bg-slate-100 text-[#0f172a]";
+                } else {
+                    desk.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-[#0f172a]";
+                    mob.className = "py-1.5 px-0.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 text-slate-500";
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function getRegionBadgeClass(k) {
+            if (k === 'flanders') return 'bg-amber-50 text-amber-900 border-amber-200';
+            if (k === 'brussels') return 'bg-sky-50 text-sky-900 border-sky-200';
+            return 'bg-rose-50 text-rose-900 border-rose-200';
+        }
+
+        function applyFilters() {
+            const q = document.getElementById('filter-search').value.toLowerCase().trim();
+            const cat = document.getElementById('filter-category').value;
+            const dur = document.getElementById('filter-duration').value;
+            const gmat = document.getElementById('filter-gmat').value;
+            const reg = document.getElementById('filter-region').value;
+            const maxT = parseInt(document.getElementById('filter-tuition').value, 10);
+            document.getElementById('filter-tuition-label').textContent = '€' + maxT.toLocaleString('en-US');
+
+            filteredPrograms = programsData.filter(p => {
+                const matchQ = p.university.toLowerCase().includes(q) || p.program.toLowerCase().includes(q) || p.city.toLowerCase().includes(q);
+                const matchCat = cat === 'all' || p.category === cat;
+                const matchDur = dur === 'all' || p.durationYears.toString() === dur;
+                const matchGmat = gmat === 'all' || (gmat === 'required' ? p.gmatStatus === 'required' : p.gmatStatus !== 'required');
+                const matchReg = reg === 'all' || p.regionKey === reg;
+                return matchQ && matchCat && matchDur && matchGmat && matchReg && p.tuitionMin <= maxT;
+            });
+            document.getElementById('result-count').textContent = filteredPrograms.length;
+            renderPrograms(filteredPrograms);
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-category').value = 'all';
+            document.getElementById('filter-duration').value = 'all';
+            document.getElementById('filter-gmat').value = 'all';
+            document.getElementById('filter-region').value = 'all';
+            document.getElementById('filter-tuition').value = 13000;
+            applyFilters();
+        }
+
+        function renderPrograms(list) {
+            const grid = document.getElementById('programs-grid');
+            const empty = document.getElementById('empty-state');
+            if (list.length === 0) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+            grid.innerHTML = list.map(p => {
+                const isSel = selectedCompare.includes(p.id);
+                return `
+                <div class="bg-white rounded-2xl border ${isSel ? 'border-[#f59e0b] ring-2 ring-[#f59e0b]/25' : 'border-slate-200'} p-5 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${p.category === 'be_data' ? 'bg-slate-100 text-[#0f172a]' : 'bg-sky-50 text-sky-800'}">${p.categoryLabel}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${p.enPct >= 85 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">EN ${p.enPct}%</span>
+                        </div>
+                        <div class="text-xs font-semibold text-slate-500 mb-1">${p.university}</div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                            <span class="text-xs font-semibold text-slate-700">${p.city}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${getRegionBadgeClass(p.regionKey)}">${p.langBadge}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-[#0f172a] text-base leading-snug mb-3">${p.program}</h3>
+                        <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs mb-3">
+                            <div><span class="text-slate-400 block text-[11px]">Thời lượng</span><strong class="text-[#0f172a]">${p.ects}</strong></div>
+                            <div><span class="text-slate-400 block text-[11px]">Học phí/năm</span><strong class="text-emerald-700">${p.tuitionText}</strong></div>
+                        </div>
+                        <div class="text-xs text-slate-600 mb-4">GMAT/GRE: <strong class="${p.gmatStatus === 'required' ? 'text-[#dc2626]' : 'text-[#0f172a]'}">${p.gmatText}</strong></div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                        <button type="button" onclick="openDetailModal(${p.id})" class="flex-1 py-2 px-3 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold transition">Xem chi tiết</button>
+                        <label class="cursor-pointer select-none flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition ${isSel ? 'bg-[#f59e0b] border-[#f59e0b] text-[#0f172a]' : 'bg-white border-slate-200 text-slate-700 hover:border-[#0f172a]'}">
+                            <input type="checkbox" class="sr-only" ${isSel ? 'checked' : ''} onchange="toggleCompare(${p.id})">So sánh
+                        </label>
+                    </div>
+                </div>`;
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openDetailModal(id) {
+            const p = programsData.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('detail-modal-body').innerHTML = `
+                <div class="pr-8 mb-4">
+                    <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md border ${getRegionBadgeClass(p.regionKey)} mb-2">${p.langBadge} • EN ${p.enPct}%</span>
+                    <h2 class="font-display text-xl font-extrabold text-[#0f172a]">${p.program}</h2>
+                    <p class="text-sm text-slate-600">${p.university} • ${p.city}</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs mb-5">
+                    <div><span class="text-slate-400 block">Thời lượng</span><strong>${p.ects}</strong></div>
+                    <div><span class="text-slate-400 block">Học phí</span><strong class="text-emerald-700">${p.tuitionText}</strong></div>
+                    <div><span class="text-slate-400 block">GMAT/GRE</span><strong>${p.gmatText}</strong></div>
+                    <div><span class="text-slate-400 block">IELTS</span><strong>${p.ielts}</strong></div>
+                </div>
+                <h4 class="font-bold text-sm text-[#0f172a] mb-2">Môn học tiêu biểu</h4>
+                <div class="flex flex-wrap gap-2 mb-4">${p.courses.map(c => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-medium">${c}</span>`).join('')}</div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700"><strong>Mẹo ứng tuyển:</strong> ${p.tips}</div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+        function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+
+        function toggleCompare(id) {
+            const idx = selectedCompare.indexOf(id);
+            if (idx > -1) selectedCompare.splice(idx, 1);
+            else {
+                if (selectedCompare.length >= 3) { showToast('Chỉ chọn tối đa 3 chương trình!', 'warn'); renderPrograms(filteredPrograms); return; }
+                selectedCompare.push(id);
+            }
+            updateCompareUI();
+            renderPrograms(filteredPrograms);
+        }
+        function clearCompare() { selectedCompare = []; updateCompareUI(); renderPrograms(filteredPrograms); }
+        function updateCompareUI() {
+            const c = selectedCompare.length;
+            document.getElementById('compare-count').textContent = c;
+            document.getElementById('bar-count').textContent = c;
+            const bar = document.getElementById('floating-compare-bar');
+            if (c > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('bar-pills').innerHTML = selectedCompare.map(id => {
+                    const p = programsData.find(x => x.id === id);
+                    return `<span class="px-2 py-1 rounded bg-slate-800 text-xs">${p.shortUni}</span>`;
+                }).join('');
+            } else bar.classList.add('hidden');
+        }
+        function openCompareModal() {
+            const body = document.getElementById('compare-modal-body');
+            if (!selectedCompare.length) {
+                body.innerHTML = `<div class="text-center py-10 text-sm text-slate-500">Chưa chọn chương trình nào. Hãy tick <strong>So sánh</strong> ở tab Khám phá.</div>`;
+            } else {
+                const list = selectedCompare.map(id => programsData.find(x => x.id === id));
+                body.innerHTML = `<table class="w-full text-left border-collapse min-w-[580px] text-xs sm:text-sm">
+                    <thead><tr class="bg-slate-50 border-b"><th class="p-3 w-36">Tiêu chí</th>${list.map(p => `<th class="p-3 border-l">${p.shortUni}<div class="text-xs font-normal text-slate-600">${p.program}</div></th>`).join('')}</tr></thead>
+                    <tbody class="divide-y">
+                        <tr><td class="p-3 font-semibold bg-slate-50/50">Ngôn ngữ</td>${list.map(p => `<td class="p-3 border-l">${p.langBadge} (EN ${p.enPct}%)</td>`).join('')}</tr>
+                        <tr><td class="p-3 font-semibold bg-slate-50/50">Thời lượng</td>${list.map(p => `<td class="p-3 border-l font-bold">${p.ects}</td>`).join('')}</tr>
+                        <tr><td class="p-3 font-semibold bg-slate-50/50">Học phí/năm</td>${list.map(p => `<td class="p-3 border-l font-bold text-emerald-700">${p.tuitionText}</td>`).join('')}</tr>
+                        <tr><td class="p-3 font-semibold bg-slate-50/50">GMAT/GRE</td>${list.map(p => `<td class="p-3 border-l">${p.gmatText}</td>`).join('')}</tr>
+                        <tr><td class="p-3 font-semibold bg-slate-50/50">IELTS</td>${list.map(p => `<td class="p-3 border-l">${p.ielts}</td>`).join('')}</tr>
+                    </tbody></table>`;
+            }
+            document.getElementById('compare-modal').classList.remove('hidden');
+        }
+        function closeCompareModal() { document.getElementById('compare-modal').classList.add('hidden'); }
+
+        function runAdvisor() {
+            const bg = document.querySelector('input[name="q_bg"]:checked').value;
+            const goal = document.querySelector('input[name="q_goal"]:checked').value;
+            const budget = document.getElementById('q_budget').value;
+            const gmat = document.getElementById('q_gmat').value;
+            const lang = document.querySelector('input[name="q_lang"]:checked').value;
+
+            const scored = programsData.map(p => {
+                let s = 45;
+                const r = [];
+                if (bg === 'tech' && (p.category === 'pure_data' || p.id === 3 || p.id === 4)) { s += 18; r.push('Hợp nền tảng Kỹ thuật/CNTT'); }
+                if (bg === 'econ' && p.category === 'be_data') { s += 18; r.push('Hợp nền tảng Kinh tế/Quản trị'); }
+                if (bg === 'other' && [4,5,6,7].includes(p.id)) { s += 18; r.push('Dễ chuyển hướng'); }
+                if (goal === 'ba' && p.category === 'be_data') { s += 20; r.push('Đúng hướng BA/Product/Consulting'); }
+                if (goal === 'ml' && (p.category === 'pure_data' || p.id === 4)) { s += 20; r.push('Thiên sâu ML/Big Data'); }
+                if (goal === 'fast' && p.durationYears === 1) { s += 24; r.push('Học nhanh 1 năm'); }
+                if (budget === 'low' && p.tuitionMin <= 5000) { s += 15; r.push('Học phí thấp'); }
+                if (gmat === 'no' && p.gmatStatus === 'required') s -= 20;
+                if (p.regionKey === lang) { s += 18; r.push(`Đúng vùng ưu tiên (${p.regionName})`); }
+                return { ...p, score: Math.min(99, Math.max(40, s)), reasons: r };
+            }).sort((a,b) => b.score - a.score).slice(0, 3);
+
+            document.getElementById('advisor-cards').innerHTML = scored.map((p, i) => `
+                <div class="bg-white rounded-2xl border ${i === 0 ? 'border-[#f59e0b] ring-2 ring-[#f59e0b]/25' : 'border-slate-200'} p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${i === 0 ? 'bg-[#f59e0b] text-[#0f172a]' : 'bg-[#0f172a] text-white'}">#${i+1} • Tương thích ${p.score}%</span>
+                        <h4 class="font-display font-bold text-[#0f172a] mt-1">${p.university} – ${p.program}</h4>
+                        <p class="text-xs text-slate-600">${p.reasons.join(' • ')}</p>
+                    </div>
+                    <button type="button" onclick="openDetailModal(${p.id})" class="px-4 py-2 rounded-xl bg-[#0f172a] text-white text-xs font-bold shrink-0">Xem chi tiết</button>
+                </div>`).join('');
+            document.getElementById('advisor-results').classList.remove('hidden');
+        }
+
+        function formatMoney(eur) {
+            if (currencyMode === 'EUR') return '€' + Math.round(eur).toLocaleString('en-US');
+            return (Math.round((eur * EUR_TO_VND) / 1000) * 1000).toLocaleString('vi-VN') + ' ₫';
+        }
+        function setCurrency(mode) {
+            currencyMode = mode;
+            document.getElementById('curr-eur').className = mode === 'EUR' ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-[#0f172a] shadow-sm transition" : "px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f172a] transition";
+            document.getElementById('curr-vnd').className = mode === 'VND' ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-[#0f172a] shadow-sm transition" : "px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0f172a] transition";
+            calculateBudget();
+            renderCityCards();
+        }
+        function initFinanceTab() {
+            document.getElementById('calc-city').innerHTML = citiesData.map(c => `<option value="${c.id}">${c.name} (${c.unis})</option>`).join('');
+            loadCityPreset();
+        }
+        function loadCityPreset() {
+            const c = citiesData.find(x => x.id === document.getElementById('calc-city').value) || citiesData[0];
+            document.getElementById('sl-rent').value = c.rent;
+            document.getElementById('sl-util').value = c.util;
+            document.getElementById('sl-food').value = c.food;
+            document.getElementById('sl-trans').value = c.trans;
+            document.getElementById('sl-health').value = c.health;
+            document.getElementById('sl-pers').value = c.pers;
+            document.getElementById('calc-city-badge').textContent = `Đang nạp: ${c.name}`;
+            calculateBudget();
+            renderCityCards();
+        }
+        function selectCityCard(id) {
+            document.getElementById('calc-city').value = id;
+            loadCityPreset();
+            document.getElementById('budget-calc').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('Đã nạp 6 hạng mục chi phí thành phố vào máy tính!');
+        }
+        function calculateBudget() {
+            const rent = +document.getElementById('sl-rent').value;
+            const util = +document.getElementById('sl-util').value;
+            const food = +document.getElementById('sl-food').value;
+            const trans = +document.getElementById('sl-trans').value;
+            const health = +document.getElementById('sl-health').value;
+            const pers = +document.getElementById('sl-pers').value;
+            const tuition = Math.max(0, +document.getElementById('calc-tuition').value || 0);
+
+            document.getElementById('lbl-rent').textContent = formatMoney(rent);
+            document.getElementById('lbl-util').textContent = formatMoney(util);
+            document.getElementById('lbl-food').textContent = formatMoney(food);
+            document.getElementById('lbl-trans').textContent = formatMoney(trans);
+            document.getElementById('lbl-health').textContent = formatMoney(health);
+            document.getElementById('lbl-pers').textContent = formatMoney(pers);
+
+            const monthly = rent + util + food + trans + health + pers;
+            const livingYear = monthly * 12;
+            document.getElementById('res-monthly').textContent = formatMoney(monthly);
+            document.getElementById('res-living-year').textContent = formatMoney(livingYear);
+            document.getElementById('res-tuition-year').textContent = formatMoney(tuition);
+            document.getElementById('res-total-year').textContent = formatMoney(livingYear + tuition);
+
+            const items = [
+                ['rent', rent], ['util', util], ['food', food], ['trans', trans], ['health', health], ['pers', pers]
+            ];
+            let sumPct = 0;
+            items.forEach(([key, val], idx) => {
+                const pct = idx === items.length - 1 ? Math.max(0, 100 - sumPct) : Math.round((val / monthly) * 100);
+                sumPct += pct;
+                document.getElementById(`seg-${key}`).style.width = `${pct}%`;
+                document.getElementById(`pct-${key}`).textContent = `${pct}%`;
+            });
+        }
+        function renderCityCards() {
+            const active = document.getElementById('calc-city').value || 'leuven';
+            document.getElementById('city-cards-grid').innerHTML = citiesData.map(c => {
+                const total = c.rent + c.util + c.food + c.trans + c.health + c.pers;
+                const isSel = c.id === active;
+                return `
+                <div onclick="selectCityCard('${c.id}')" class="cursor-pointer bg-white rounded-2xl border ${isSel ? 'border-[#f59e0b] ring-2 ring-[#f59e0b]/25' : 'border-slate-200 hover:border-[#0f172a]'} p-5 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div><h4 class="font-display text-lg font-extrabold text-[#0f172a]">${c.name}</h4><span class="text-xs font-semibold text-slate-500">${c.unis}</span></div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700">${c.region}</span>
+                        </div>
+                        <div class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${c.badgeClass} mb-2.5">${c.langBadge}</div>
+                        <div class="mb-3">
+                            <div class="flex justify-between text-[11px] font-semibold mb-1"><span class="text-slate-600">Độ phổ biến tiếng Anh</span><span class="text-[#0f172a]">${c.enPct}%</span></div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full rounded-full ${c.enPct >= 85 ? 'bg-emerald-500' : 'bg-[#f59e0b]'}" style="width:${c.enPct}%"></div></div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl border border-slate-100 p-3 text-[11px] space-y-1 mb-3">
+                            <div class="flex justify-between"><span class="text-slate-500">Thuê nhà:</span><strong>${formatMoney(c.rent)}</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Điện/nước/internet:</span><strong>${formatMoney(c.util)}</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Ăn uống:</span><strong>${formatMoney(c.food)}</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Đi lại:</span><strong>${formatMoney(c.trans)}</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">BH &amp; điện thoại:</span><strong>${formatMoney(c.health)}</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Sách vở &amp; cá nhân:</span><strong>${formatMoney(c.pers)}</strong></div>
+                            <div class="flex justify-between pt-1 border-t border-slate-200 font-bold"><span class="text-[#0f172a]">Tổng ước tính/tháng:</span><span class="text-emerald-700">${formatMoney(total)}</span></div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${c.note}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = `${type === 'warn' ? 'bg-[#f59e0b] text-[#0f172a]' : 'bg-[#0f172a] text-white'} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2200);
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDetailModal(); closeCompareModal(); } });
+    </script>
+</body>
+</html>
