@@ -248,7 +248,7 @@
 
                 <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                     <span>Tick chọn <strong>So sánh</strong> trên tối đa 3 chương trình để đối chiếu song song.</span>
-                    <span class="px-3 py-1 rounded-lg bg-slate-100 font-semibold">Hiển thị <strong id="result-count" class="text-[#0f172a]">10</strong> / 10 chương trình</span>
+                    <span class="px-3 py-1 rounded-lg bg-slate-100 font-semibold">Hiển thị <strong id="result-count" class="text-[#0f172a]">10</strong> / <span id="total-count">10</span> chương trình</span>
                 </div>
             </div>
 
@@ -1293,6 +1293,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             try {
                 if (window.lucide) lucide.createIcons();
+                document.getElementById('total-count').textContent = programsData.length;
+                document.getElementById('result-count').textContent = programsData.length;
                 renderPrograms(programsData);
                 initFinanceTab();
             } catch (err) {
@@ -1499,6 +1501,7 @@
                 if (goal === 'ml' && (p.category === 'pure_data' || p.id === 4)) { s += 20; r.push('Thiên sâu ML/Big Data'); }
                 if (goal === 'fast' && p.durationYears === 1) { s += 24; r.push('Học nhanh 1 năm'); }
                 if (budget === 'low' && p.tuitionMin <= 5000) { s += 15; r.push('Học phí thấp'); }
+                else if (budget === 'mid' && p.tuitionMin <= 7000) { s += 12; r.push('Học phí tầm trung'); }
                 if (gmat === 'no' && p.gmatStatus === 'required') s -= 20;
                 if (p.regionKey === lang) { s += 18; r.push(`Đúng vùng ưu tiên (${p.regionName})`); }
                 return { ...p, score: Math.min(99, Math.max(40, s)), reasons: r };
@@ -1623,6 +1626,8 @@
             setTimeout(() => el.remove(), 2200);
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDetailModal(); closeCompareModal(); } });
+        document.getElementById('detail-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeDetailModal(); });
+        document.getElementById('compare-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeCompareModal(); });
     </script>
 </body>
 </html>
