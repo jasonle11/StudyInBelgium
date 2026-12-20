@@ -906,6 +906,85 @@
                     </table>
                 </div>
             </div>
+
+            <!-- Admission Documents Checklist (Excluding Scholarships) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold mb-2">
+                            <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                            Checklist chuẩn bị hồ sơ
+                        </span>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#0f172a]">Giấy tờ cần nộp đầu vào (chưa tính học bổng)</h3>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-500">Tick trực tiếp để tự theo dõi tiến độ chuẩn bị</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <h4 class="font-bold text-[#0f172a] text-sm sm:text-base">1. Giấy tờ cá nhân &amp; hồ sơ chung</h4>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Hộ chiếu (Passport):</strong> bản scan màu trang thông tin còn hạn.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>CV tiếng Anh (1–2 trang):</strong> làm rõ môn Toán, Thống kê, CNTT, đồ án dữ liệu và kinh nghiệm liên quan.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Thư động lực (Motivation Letter):</strong> 1–2 trang tiếng Anh giải thích lý do chọn ngành, chọn trường và mục tiêu nghề nghiệp.</span>
+                        </label>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-sky-50/60 border border-sky-200 space-y-3">
+                        <h4 class="font-bold text-[#0f172a] text-sm sm:text-base">2. Hồ sơ học thuật (hay tốn thời gian nhất)</h4>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Bằng tốt nghiệp Cử nhân</strong> (và Thạc sĩ nếu nộp ULB) + <strong>bản dịch tiếng Anh công chứng</strong>. Nếu chưa tốt nghiệp, nộp giấy xác nhận sinh viên năm cuối / dự kiến tốt nghiệp có dấu trường.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Bảng điểm tất cả các năm:</strong> bản scan màu gốc + bản dịch tiếng Anh công chứng, kèm giải thích thang điểm (nếu không theo ECTS).</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Mô tả môn học (Course Descriptions / Syllabus):</strong> tóm tắt tiếng Anh nội dung, tín chỉ/giờ học và tài liệu các môn Kinh tế, Toán, Thống kê, Định lượng, CNTT/Lập trình (bắt buộc form riêng tại <strong>KU Leuven</strong> và <strong>UHasselt</strong>).</span>
+                        </label>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+                        <h4 class="font-bold text-[#0f172a] text-sm sm:text-base">3. Ngoại ngữ &amp; điểm thi chuẩn hóa</h4>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Chứng chỉ tiếng Anh:</strong> IELTS Academic 6.5–7.0 tùy trường (KU Leuven 7.0 / band ≥ 6.5; UAntwerp 6.5 / band ≥ 6.0; UHasselt nhận thêm Duolingo ≥ 120; UGent yêu cầu B2).</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>GMAT Focus / GRE:</strong> bắt buộc tại <strong>KU Leuven</strong> (Focus ≥ 585, Q ≥ 81 cho MBE/MBIS; Q ≥ 80 cho MIM — trừ diện miễn Top 200 THE/QS) và <strong>UGent</strong> (bằng ngoài EEA: Focus ≥ 565, Q ≥ 81). UAntwerp có thể yêu cầu; UHasselt khuyến khích nộp GRE.</span>
+                        </label>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
+                        <h4 class="font-bold text-[#0f172a] text-sm sm:text-base">4. Xác thực bản cứng &amp; lệ phí</h4>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Xác thực bằng cấp:</strong> <strong>UHasselt</strong> yêu cầu xác thực online (QR/link), email từ trường cũ hoặc bản sao công chứng trong vòng <strong>1 tuần sau hạn nộp</strong>. <strong>UAntwerp</strong> yêu cầu bản cứng hợp pháp hóa trước <strong>31/05/2027</strong>.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="mt-1 rounded border-slate-300 text-[#0f172a]">
+                            <span class="text-slate-700 leading-relaxed"><strong>Lệ phí xét hồ sơ:</strong> một số trường miễn phí (như UHasselt), nhưng một số trường thu phí (VD <strong>UCLouvain ~€200</strong>, trừ vào học phí nếu đậu).</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-[#0f172a] text-white text-xs sm:text-sm space-y-2">
+                    <div class="font-bold text-[#f59e0b] uppercase tracking-wider text-xs">Lưu ý về thư giới thiệu (Recommendation Letters)</div>
+                    <p class="text-slate-200 leading-relaxed">
+                        Phần lớn chương trình <strong>tự túc</strong> trong danh sách (KU Leuven FEB, UGent, UAntwerp, UHasselt Stats &amp; DS, UCLouvain, UNamur, ULB) <strong>không bắt buộc thư giới thiệu</strong> khi xét admission cơ bản. Riêng <strong>VUB</strong> có thể yêu cầu bổ sung 2 thư; một số học bổng riêng như <strong>VLIR-UOS ICP</strong> bắt buộc 2 thư có chữ ký và dấu mộc. Bạn vẫn nên chuẩn bị sẵn 1–2 thư tiếng Anh (email công vụ/trường học) để dùng ngay khi cần.
+                    </p>
+                </div>
+            </div>
         </section>
     </main>
 
